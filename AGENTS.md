@@ -43,3 +43,5 @@ Read docs/requirements.md before changing behavior.
 
 - Do only the requested task. No POS, sales tracking or inventory.
 - Work one roadmap phase at a time. Update docs/ when a rule or design changes.
+- Phase plans are in docs/phases/. When a phase is done, fill in the Report
+  section of its plan.
