@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# Sagmamano
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mobile-first web app for our family sari-sari store. It will keep product
+selling prices and supplier receipts in one place.
 
-Currently, two official plugins are available:
+This is an early skeleton: the app shell, navigation and empty pages. Product
+data, receipts, OCR and Supabase come in later phases.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup
 
-## React Compiler
+Requires Node.js 22.22.2 or newer.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Commands
+
+- `npm run dev` starts the development server.
+- `npm run check` runs formatting, linting, type checking, tests and the build.
+- `npm test` runs the tests.
+- `npm run build` creates a production build.
