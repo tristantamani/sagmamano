@@ -13,10 +13,22 @@
     { "action": "shell", "resource": "*supabase link*", "effect": "ask" },
     { "action": "shell", "resource": "*supabase db push*", "effect": "ask" },
     { "action": "shell", "resource": "*supabase db reset*", "effect": "ask" },
-    { "action": "shell", "resource": "*supabase functions deploy*", "effect": "ask" },
-    { "action": "shell", "resource": "*supabase config push*", "effect": "ask" },
+    {
+      "action": "shell",
+      "resource": "*supabase functions deploy*",
+      "effect": "ask",
+    },
+    {
+      "action": "shell",
+      "resource": "*supabase config push*",
+      "effect": "ask",
+    },
     { "action": "shell", "resource": "*supabase secrets*", "effect": "ask" },
-    { "action": "shell", "resource": "*supabase migration repair*", "effect": "ask" },
-    { "action": "shell", "resource": "sudo *", "effect": "ask" }
-  ]
+    {
+      "action": "shell",
+      "resource": "*supabase migration repair*",
+      "effect": "ask",
+    },
+    { "action": "shell", "resource": "sudo *", "effect": "ask" },
+  ],
 }

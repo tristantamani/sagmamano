@@ -4,14 +4,17 @@ Mobile-first PWA for a family sari-sari store: product pricing and supplier rece
 Read docs/requirements.md before changing behavior.
 
 ## Stack and layout
+
 - React, TypeScript, Vite. Supabase is planned.
 - src/features/<name>/ feature code, src/components/ shared UI, src/lib/ logic and clients.
 
 ## Commands
+
 - npm run dev
 - npm run check (format, lint, types, tests, build). Must pass before a commit.
 
 ## Code
+
 - Strict types, no any. Function components and hooks.
 - Keep business logic in plain functions, separate from components.
 - PascalCase components, camelCase functions, kebab-case folders.
@@ -20,19 +23,23 @@ Read docs/requirements.md before changing behavior.
 - No new dependency without a clear reason.
 
 ## Testing
+
 - Test calculations, permissions and sync logic. Add a test with each bug fix.
 
 ## Security
+
 - Never put service-role keys or secrets in the frontend or in Git.
 - Permissions are enforced by the database (RLS, functions), not by the UI.
 - Schema changes go through migration files.
 
 ## Git
+
 - main is stable, dev is for integration. Branch from dev.
 - Branches: feat/..., fix/..., chore/..., docs/... Commit messages: Conventional Commits.
 - You may branch and commit your own changes.
 - Ask before push, merge, pull, or any change to shared remote services.
 
 ## Scope and docs
+
 - Do only the requested task. No POS, sales tracking or inventory.
 - Work one roadmap phase at a time. Update docs/ when a rule or design changes.
