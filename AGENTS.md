@@ -39,6 +39,19 @@ Read docs/requirements.md before changing behavior.
 - You may branch and commit your own changes.
 - Ask before push, merge, pull, or any change to shared remote services.
 
+## Commits
+
+- Make atomic commits: one logical change each, and each passes `npm run check`.
+- Keep tests with the code they test, and package.json with its lockfile.
+- Do not mix formatting or refactoring with behavior changes.
+- Use Conventional Commits: `type(optional-scope): subject`.
+- The subject completes "If applied, this commit will ..."
+- Use the imperative mood, lowercase, with no final period.
+- Aim for 50 characters in the whole first line; never exceed 72.
+- For non-trivial changes, add a body wrapped at 72 characters that explains
+  what changed and why.
+- Commit each finished step as you go, not everything at the end.
+
 ## Scope and docs
 
 - Do only the requested task. No POS, sales tracking or inventory.
