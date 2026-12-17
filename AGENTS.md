@@ -5,7 +5,8 @@ Read docs/requirements.md before changing behavior.
 
 ## Stack and layout
 
-- React, TypeScript, Vite. Supabase is planned.
+- React, TypeScript, Vite, Supabase (hosted). Supabase CLI is v3: pass `--remote`
+  for hosted database commands and ask before changing it.
 - src/features/<name>/ feature code, src/components/ shared UI, src/lib/ logic and clients.
 
 ## Commands
