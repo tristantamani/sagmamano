@@ -1,7 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { AppRoutes } from './App'
+
+vi.mock('./features/products/productQueries', () => ({
+  listProducts: vi.fn().mockResolvedValue([]),
+  addProduct: vi.fn(),
+  updateProduct: vi.fn(),
+  softDeleteProduct: vi.fn(),
+}))
 
 function LocationDisplay() {
   const location = useLocation()
