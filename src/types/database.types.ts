@@ -73,12 +73,41 @@ export type Database = {
         }
         Relationships: []
       }
+      receipts: {
+        Row: {
+          created_at: string
+          id: string
+          image_paths: string[]
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          image_paths: string[]
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_paths?: string[]
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      receipt_upload_allowed: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      submit_receipt: {
+        Args: { p_id: string; p_image_paths: string[] }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
