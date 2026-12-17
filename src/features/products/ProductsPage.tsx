@@ -217,14 +217,15 @@ export function ProductsPage() {
 
       {notice ? (
         <div
-          className={
+          className={`${styles.notice} ${
             notice.kind === 'success'
               ? styles.noticeSuccess
               : notice.kind === 'stale'
                 ? styles.noticeStale
                 : styles.noticeError
-          }
+          }`}
           role={notice.kind === 'success' ? 'status' : 'alert'}
+          aria-atomic="true"
         >
           <p>{notice.message}</p>
           <div className={styles.noticeActions}>

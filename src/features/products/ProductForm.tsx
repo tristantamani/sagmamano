@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import {
   centavosToPesoInput,
   formatCentavos,
@@ -34,6 +34,13 @@ export function ProductForm({
     product ? centavosToPesoInput(product.selling_price_centavos) : '',
   )
   const [errors, setErrors] = useState<FormErrors>({})
+  const formRef = useRef<HTMLFormElement>(null)
+  const nameInputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    formRef.current?.scrollIntoView?.({ block: 'start' })
+    nameInputRef.current?.focus({ preventScroll: true })
+  }, [])
 
   const title = product ? 'Edit product' : 'Add product'
   const submitLabel = product ? 'Save changes' : 'Save product'
@@ -69,7 +76,12 @@ export function ProductForm({
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form
+      ref={formRef}
+      className={styles.form}
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <div className={styles.headingRow}>
         <h2 className={styles.heading}>{title}</h2>
         <button
@@ -85,6 +97,7 @@ export function ProductForm({
       <div className={styles.field}>
         <label htmlFor="product-name">Product name</label>
         <input
+          ref={nameInputRef}
           id="product-name"
           name="name"
           type="text"

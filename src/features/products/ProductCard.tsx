@@ -35,7 +35,16 @@ export function ProductCard({
 
       <ProductDetails product={product} />
 
-      {confirmingDelete ? (
+      {isDeleting ? (
+        <div className={styles.actions}>
+          <button type="button" className={styles.secondaryButton} disabled>
+            Edit
+          </button>
+          <button type="button" className={styles.dangerButton} disabled>
+            Deleting…
+          </button>
+        </div>
+      ) : confirmingDelete ? (
         <div className={styles.confirm} role="alert">
           <p>Delete {product.name}? It will be hidden from the product list.</p>
           <div className={styles.actions}>

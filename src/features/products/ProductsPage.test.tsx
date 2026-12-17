@@ -257,6 +257,56 @@ describe('ProductsPage', () => {
     expect(screen.queryByRole('heading', { name: 'Rice' })).toBeNull()
   })
 
+  test('scrolls to and focuses the name field when Add or Edit opens', async () => {
+    const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView')
+    productMocks.listProducts.mockResolvedValue([makeProduct()])
+
+    render(<ProductsPage />)
+
+    await screen.findByRole('heading', { name: 'Rice' })
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Rice' }))
+
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start' })
+    expect(screen.getByLabelText('Product name')).toBe(document.activeElement)
+
+    scrollIntoView.mockClear()
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add product' }))
+
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start' })
+    expect(screen.getByLabelText('Product name')).toBe(document.activeElement)
+  })
+
+  test('disables the deleting card and shows Deleting while delete runs', async () => {
+    const product = makeProduct()
+    let resolveDelete: ((result: DeleteProductResult) => void) | undefined
+    productMocks.listProducts.mockResolvedValue([product])
+    productMocks.softDeleteProduct.mockReturnValue(
+      new Promise<DeleteProductResult>((resolve) => {
+        resolveDelete = resolve
+      }),
+    )
+
+    render(<ProductsPage />)
+
+    await screen.findByRole('heading', { name: 'Rice' })
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Rice' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, delete' }))
+
+    const deletingButton = await screen.findByRole('button', {
+      name: 'Deleting…',
+    })
+    const editButton = screen.getByRole('button', { name: 'Edit' })
+
+    expect(deletingButton.hasAttribute('disabled')).toBe(true)
+    expect(editButton.hasAttribute('disabled')).toBe(true)
+    expect(screen.getByRole('heading', { name: 'Rice' })).toBeTruthy()
+
+    resolveDelete?.('deleted')
+
+    expect(await screen.findByText('Product deleted.')).toBeTruthy()
+  })
+
   test('validates the product form before saving', async () => {
     render(<ProductsPage />)
 
