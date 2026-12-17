@@ -11,7 +11,15 @@
 
 - Submission > OCR > To Review > admin correction > Reviewed > product update.
 - No approve/reject. Unreviewed receipts never affect calculations.
-- Keep original images and receipt history.
+- Guests submit 1 to 3 receipt photos and enter no other fields.
+- Resize photos in the browser to a 2000 px long edge as JPEG quality 0.8; the
+  resized file is the stored original.
+- Store images privately in the `receipts` bucket with status `to_review`.
+  Guests cannot list, read, overwrite or delete images.
+- Upload images before creating the receipt row. The browser creates the receipt
+  id so retries do not create duplicates or rows with missing images.
+- Limit guest uploads to 50 images per 24 hours.
+- Keep stored original images and receipt history.
 
 ## Costing
 
