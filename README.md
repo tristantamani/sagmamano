@@ -3,8 +3,10 @@
 Mobile-first web app for our family sari-sari store. It keeps product selling
 prices and supplier receipts in one place.
 
-Phase 2 covers product pricing: guests can search, add, edit and delete
-products. Receipts, OCR, sign-in and offline sync come in later phases.
+Phase 3 covers product pricing and receipt submission: guests can search, add,
+edit and delete products, and submit 1 to 3 supplier receipt photos for review.
+Photos are resized in the browser to a 2000 px JPEG and stored privately in the
+`receipts` bucket. OCR, review, sign-in and offline sync come in later phases.
 
 ## Setup
 
